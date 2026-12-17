@@ -5,6 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Photography - Kevin Wu</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .gallery {
+      width: 92%;
+      max-width: 1100px;
+      margin: 50px auto 120px auto;
+      text-align: left;
+    }
+    .series {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+    .series:nth-child(even) {
+      grid-template-columns: 1fr 250px;
+    }
+    .series:nth-child(even) .frame img {
+      object-position: right center;
+    }
+    .series:nth-child(even) .series-text {
+      order: 2;
+      text-align: right;
+    }
+    .series-text h3 {
+      margin: 0 0 14px 0;
+      font-size: 1.25em;
+      font-weight: normal;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+    .caption {
+      margin: 0 0 22px 0;
+      color: gray;
+      font-size: 0.85em;
+      min-height: 1.2em;
+    }
+    .controls {
+      color: gray;
+      font-size: 0.85em;
+      font-variant-numeric: tabular-nums;
+    }
+    .text-btn {
+      border: none;
+      background: none;
+      color: gray;
+      cursor: pointer;
+      font-size: 1em;
+      padding: 0 6px;
+    }
+    .text-btn:hover { color: black; }
+    .counter { padding: 0 4px; }
+    .frame {
+      position: relative;
+      height: min(560px, 48vw);
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      object-fit: contain;
+      object-position: left center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .frame img.active {
+      opacity: 1;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0);
+      font-size: 2.4em;
+      text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+    .nav-btn.prev { left: 0; text-align: left; padding-left: 12px; }
+    .nav-btn.next { right: 0; text-align: right; padding-right: 12px; }
+    .frame:hover .nav-btn { color: rgba(255, 255, 255, 0.9); text-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
+    .nav-btn:focus-visible { outline: 1px solid gray; color: rgba(255, 255, 255, 0.85); }
+    @media screen and (max-width: 700px) {
+      .series, .series:nth-child(even) {
+        display: block;
+        margin-bottom: 64px;
+      }
+      .series:nth-child(even) .frame img {
+      object-position: right center;
+    }
+    .series:nth-child(even) .series-text { text-align: left; }
+      .series-text {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .series-text h3 { margin: 0; font-size: 1.05em; }
+      .caption { order: 3; width: 100%; margin: 6px 0 0 0; }
+      .frame { height: 66vw; }
+      .frame img, .series:nth-child(even) .frame img { object-position: center; }
+    }
+    @media (hover: none) {
+      .nav-btn { color: rgba(255, 255, 255, 0.85); text-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -19,39 +135,137 @@
     </nav>
   </header>
 
-  <main>
-    <div class="slideshow-container">
-      <img id="slideshow" src="pic/IMG_3959.jpg" alt="Slideshow" />
-    </div>
+  <main class="gallery">
+
+    <section class="series">
+      <div class="series-text">
+        <h3>The Long Light</h3>
+        <p class="caption"></p>
+        <div class="controls">
+          <button class="text-btn prev-t" aria-label="Previous photo">&#8592;</button>
+          <span class="counter"></span>
+          <button class="text-btn next-t" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="pic/web/DSC01544.jpg" alt="Shaman Rock at sunset on Lake Baikal" data-caption="Lake Baikal, Russia">
+        <img data-src="pic/web/DSC03709.jpg" alt="Cabin by a fjord at blue hour" data-caption="Norway">
+        <img data-src="pic/web/DSC03679.jpg" alt="Light breaking through clouds over a fjord" data-caption="Norway">
+        <img data-src="pic/web/DSC03694.jpg" alt="Mountains reflected in a fjord" data-caption="Norway">
+        <img data-src="pic/web/DSC03758.jpg" alt="Mist rising in a fjord" data-caption="Norway">
+        <img data-src="pic/web/DSC07149.jpg" alt="The Elbe bending through a valley" data-caption="Saxon Switzerland, Germany">
+        <button class="nav-btn prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav-btn next" aria-label="Next photo">&#8250;</button>
+      </div>
+    </section>
+
+    <section class="series">
+      <div class="series-text">
+        <h3>Wood and Stone</h3>
+        <p class="caption"></p>
+        <div class="controls">
+          <button class="text-btn prev-t" aria-label="Previous photo">&#8592;</button>
+          <span class="counter"></span>
+          <button class="text-btn next-t" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="pic/web/IMG_3258.jpg" alt="Pagoda above a stone lane at night" data-caption="Kyoto">
+        <img data-src="pic/web/IMG_2961.jpg" alt="Temple hall reflected in a pond" data-caption="Uji">
+        <img data-src="pic/web/IMG_2359.jpg" alt="White castle keep against a blue sky" data-caption="Himeji">
+        <img data-src="pic/web/IMG_3208.jpg" alt="Vermilion shrine gate" data-caption="Japan">
+        <button class="nav-btn prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav-btn next" aria-label="Next photo">&#8250;</button>
+      </div>
+    </section>
+
+    <section class="series">
+      <div class="series-text">
+        <h3>Indoor Constellations</h3>
+        <p class="caption"></p>
+        <div class="controls">
+          <button class="text-btn prev-t" aria-label="Previous photo">&#8592;</button>
+          <span class="counter"></span>
+          <button class="text-btn next-t" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="pic/web/IMG_3910.jpg" alt="Field of suspended lights" data-caption="Immersive light installation">
+        <img data-src="pic/web/IMG_3881.jpg" alt="Blue and violet light projected on the floor" data-caption="Immersive light installation">
+        <img data-src="pic/web/IMG_3959.jpg" alt="Violet lights in a mirrored room" data-caption="Immersive light installation">
+        <button class="nav-btn prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav-btn next" aria-label="Next photo">&#8250;</button>
+      </div>
+    </section>
+
+    <section class="series">
+      <div class="series-text">
+        <h3>Beyond Human Hands</h3>
+        <p class="caption"></p>
+        <div class="controls">
+          <button class="text-btn prev-t" aria-label="Previous photo">&#8592;</button>
+          <span class="counter"></span>
+          <button class="text-btn next-t" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="pic/web/IMG_4721.jpg" alt="Waterfall below a railway bridge in a gorge" data-caption="Letchworth State Park, New York">
+        <img data-src="pic/web/IMG_4659.jpg" alt="Tall waterfall in a gorge" data-caption="Finger Lakes, New York">
+        <img data-src="pic/web/IMG_5514.jpg" alt="Trail through a narrow gorge" data-caption="Finger Lakes, New York">
+        <img data-src="pic/web/IMG_7201.jpg" alt="Granite valley seen from above" data-caption="Yosemite, California">
+        <img data-src="pic/web/IMG_7243.jpg" alt="Looking up at tall redwoods" data-caption="California">
+        <button class="nav-btn prev" aria-label="Previous photo">&#8249;</button>
+        <button class="nav-btn next" aria-label="Next photo">&#8250;</button>
+      </div>
+    </section>
+
   </main>
 
- 
   <script>
-    const images = ["pic/IMG_3959.jpg","pic/IMG_3921.jpg","pic/IMG_3901.jpg","pic/IMG_3881.jpg",
-                    "pic/IMG_3754.jpg","pic/IMG_3714.jpg","pic/IMG_3434.jpg","pic/IMG_3258.jpg","pic/IMG_3208.jpg",
-                    "pic/IMG_2961.jpg","pic/IMG_2829.jpg","pic/IMG_2409.jpg","pic/IMG_2359.jpg",
-                    "pic/DSC01544.JPG", "pic/DSC03489.JPG","pic/DSC03667.JPG","pic/DSC03679.JPG","pic/DSC03694.JPG","pic/DSC03709.JPG","pic/DSC03758.JPG",
-                    "pic/DSC03909.JPG","pic/DSC05408.JPG","pic/DSC05692.JPG","pic/DSC06347.JPG","pic/DSC06839.JPG","pic/DSC04994.JPG", "pic/DSC05029.JPG", 
-                    "pic/DSC05277.JPG", "pic/DSC06508.JPG", "pic/DSC07149.JPG", "pic/DSC07167.JPG", "pic/IMG_4659.jpg", 
-                    "pic/IMG_4683.jpg", "pic/IMG_4705.jpg", "pic/IMG_4721.jpg", "pic/IMG_5514.jpg", "pic/IMG_7201.jpg",
-                    "pic/IMG_7243.jpg", "pic/IMG_7362.jpg", "pic/IMG_7606.jpg", "pic/IMG_7774.jpg"];
-    
+    document.querySelectorAll('.series').forEach(series => {
+      const imgs = Array.from(series.querySelectorAll('.frame img'));
+      const counter = series.querySelector('.counter');
+      const caption = series.querySelector('.caption');
+      const frame = series.querySelector('.frame');
+      let i = 0;
 
-for (let i = images.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [images[i], images[j]] = [images[j], images[i]];
-}
+      const load = k => {
+        const img = imgs[(k + imgs.length) % imgs.length];
+        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      };
+      const show = k => {
+        imgs[i].classList.remove('active');
+        i = (k + imgs.length) % imgs.length;
+        load(i);
+        imgs[i].classList.add('active');
+        counter.textContent = (i + 1) + ' / ' + imgs.length;
+        caption.textContent = imgs[i].dataset.caption || '';
+        load(i + 1);
+        load(i - 1);
+      };
 
-let index = 0;
+      series.querySelector('.prev').addEventListener('click', () => show(i - 1));
+      series.querySelector('.next').addEventListener('click', () => show(i + 1));
+      series.querySelector('.prev-t').addEventListener('click', () => show(i - 1));
+      series.querySelector('.next-t').addEventListener('click', () => show(i + 1));
 
-// Show the first randomized image
-document.getElementById("slideshow").src = images[index];
+      frame.tabIndex = 0;
+      frame.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
 
-setInterval(() => {
-  index = (index + 1) % images.length;
-  document.getElementById("slideshow").src = images[index];
-}, 5000);
+      let x0 = null;
+      frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      frame.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+      });
 
-</script>
+      show(0);
+    });
+  </script>
 </body>
 </html>
